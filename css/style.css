@@ -1,0 +1,344 @@
+/* ==========================================================
+   Escritório de Contabilidade ABC
+   Base para celular; a tela larga é tratada no @media do final.
+   ========================================================== */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Cores tiradas da ilustração da capa */
+:root {
+  --azul: #2456d6;
+  --azul-escuro: #1a3f9f;
+  --azul-claro: #e3ebff;
+  --grafite: #263238;
+  --cinza: #55636b;
+  --linha: #c3cfe6;
+  --campo: #74839c;
+  --branco: #ffffff;
+
+  /* Centraliza o conteúdo em 1120px, com respiro mínimo nas laterais */
+  --lateral: max(1.25rem, calc((100% - 70rem) / 2));
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--branco);
+  color: var(--grafite);
+  font-family: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--azul);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--azul-escuro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Fio duplo: na contabilidade, é o traço que fecha um total */
+hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 5px double var(--azul);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+header {
+  padding: 1rem var(--lateral) 0.25rem;
+}
+
+header strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* área de toque confortável */
+  color: var(--grafite);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  color: var(--azul);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Abertura de cada página ---------- */
+
+main > section:first-child {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2.5rem var(--lateral);
+  background: var(--azul-claro);
+}
+
+main > section:first-child p {
+  font-size: 1.125rem;
+}
+
+main img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+  object-fit: cover;
+  mix-blend-mode: multiply; /* funde o branco da imagem com o fundo */
+}
+
+/* ---------- Seções em formato de livro contábil ---------- */
+
+main > section:not(:first-child) {
+  display: grid;
+  gap: 0.75rem;
+  margin-inline: var(--lateral);
+  padding-block: 2.25rem;
+}
+
+main > section + section:not(:nth-child(2)) {
+  border-top: 1px solid var(--linha);
+}
+
+main h2:not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+main ul {
+  padding: 0;
+  list-style: none;
+}
+
+main li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--linha);
+}
+
+main li strong {
+  display: block;
+}
+
+main ul + p {
+  margin-top: 0.75rem;
+}
+
+address {
+  font-style: normal;
+}
+
+address a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Formulário ---------- */
+
+form {
+  display: grid;
+  max-width: 36rem;
+}
+
+label {
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--campo);
+  border-radius: 4px;
+  background: var(--branco);
+  color: inherit;
+  font: inherit; /* 16px ou mais evita o zoom automático no iPhone */
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--azul);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--azul-escuro);
+}
+
+/* ---------- Rodapé ---------- */
+
+footer {
+  padding: 1.5rem var(--lateral);
+  color: var(--cinza);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Tablet e computador ---------- */
+
+@media (min-width: 48rem) {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding-block: 1rem;
+  }
+
+  header strong {
+    font-size: 1.25rem;
+  }
+
+  nav {
+    gap: 2rem;
+    margin-top: 0;
+  }
+
+  main > section:first-child {
+    padding-block: 4.5rem;
+  }
+
+  main > section:first-child h1 {
+    max-width: 18ch;
+  }
+
+  /* Página inicial: texto à esquerda, ilustração à direita */
+  main > section:first-child:has(img) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 3rem;
+    padding-block: 3rem;
+  }
+
+  main img {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+    align-self: center;
+  }
+
+  main img ~ h1 {
+    grid-column: 1;
+    align-self: end;
+  }
+
+  main img ~ p {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  /* Título à esquerda, conteúdo à direita */
+  main > section:not(:first-child) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2.5rem 3rem;
+    padding-block: 3.5rem;
+  }
+
+  main > section:not(:first-child) > * {
+    grid-column: 2;
+  }
+
+  main > section:not(:first-child) > h2 {
+    grid-column: 1;
+    margin-top: 0;
+    font-size: 1.5rem;
+  }
+
+  main ul + p {
+    margin-top: 0;
+  }
+
+  /* Alinha a primeira linha da lista com o título ao lado */
+  main li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  button {
+    justify-self: start;
+  }
+}
